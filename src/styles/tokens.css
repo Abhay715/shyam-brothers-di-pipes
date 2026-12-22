@@ -1,0 +1,79 @@
+/* ============================================================================
+   DESIGN TOKENS — Shyam Brothers Engineering Design System
+   Single place to tune colors, typography, radii, shadows & motion physics.
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root {
+  /* Core Surfaces & Neutrals */
+  --ink-950: #050c14;
+  --ink-900: #081523;
+  --ink-850: #0c1f33;
+  --ink-800: #112a44;
+  --ink-700: #1c3d5e;
+  --slate-900: #0f172a;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --slate-200: #dbe4ef;
+  --slate-100: #eef3f8;
+  --slate-50: #f4f7fb;
+  --white: #ffffff;
+
+  /* Water Infrastructure & Metallurgy Accents */
+  --cyan-600: #0284c7;
+  --cyan-500: #0ea5e9;
+  --cyan-400: #38bdf8;
+  --cyan-100: #e0f2fe;
+  --cyan-50: #f0f9ff;
+  --amber-500: #d97706;
+  --amber-400: #f59e0b;
+  --amber-300: #fbbf24;
+  --amber-100: #fef3c7;
+  --emerald-600: #15803d;
+  --emerald-500: #22c55e;
+  --emerald-100: #dcfce7;
+  --whatsapp: #25d366;
+
+  /* Glass Surfaces */
+  --glass-dark: rgba(8, 21, 35, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-light: rgba(255, 255, 255, 0.88);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Layout */
+  --container: 1280px;
+  --nav-h: 74px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 6px rgba(5, 12, 20, 0.06);
+  --shadow-md: 0 14px 36px -14px rgba(5, 12, 20, 0.18);
+  --shadow-lg: 0 30px 70px -24px rgba(5, 12, 20, 0.35);
+  --glow-cyan: 0 0 40px rgba(56, 189, 248, 0.22);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 0.18s var(--ease-out);
+  --t-med: 0.32s var(--ease-out);
+  --t-slow: 0.7s var(--ease-out);
+
+  /* Z-Layers */
+  --z-header: 100;
+  --z-progress: 110;
+  --z-fab: 95;
+  --z-drawer: 220;
+  --z-modal: 260;
+  --z-cmd: 300;
+  --z-toast: 340;
+}

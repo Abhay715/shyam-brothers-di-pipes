@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#081523" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shyam DI" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../public/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="../public/site.webmanifest" />
+  <title>RFQ Desk &amp; Contact — Shyam Brothers Kanpur</title>
+  <link rel="icon" type="image/svg+xml" href="../public/brand/favicon.svg" />
+  <link rel="stylesheet" href="../src/styles/tokens.css" />
+  <link rel="stylesheet" href="../src/styles/base.css" />
+  <link rel="stylesheet" href="../src/styles/components.css" />
+  <link rel="stylesheet" href="../src/styles/cinematic.css" />
+  <link rel="stylesheet" href="../src/styles/mobile-pwa.css" />
+</head>
+<body data-root=".." data-page="contact">
+  <div id="site-header-slot"></div>
+  <main>
+    <section class="page-hero bp-grid">
+      <div class="container">
+        <div class="breadcrumb"><a href="../index.html">Home</a> <span>/</span> <span>RFQ Desk</span></div>
+        <h1>Direct Bulk RFQ &amp; Dispatch Desk</h1>
+        <p>Submit your BOQ sizes and get per-meter pricing, truckload estimate, and dispatch schedule within 2 business hours.</p>
+      </div>
+    </section>
+
+    <section class="section" id="rfq-form">
+      <div class="container split" style="align-items:start;">
+        <div style="display:grid;gap:16px;">
+          <div class="light-card">
+            <h3 style="margin-bottom:6px;">📞 Primary Desk / WhatsApp</h3>
+            <a href="tel:+919839029798" class="mono" style="font-size:1.15rem;color:#0284c7;font-weight:700;">+91 98390 29798</a>
+            <p style="font-size:0.84rem;color:#64748b;margin-top:4px;">Secondary: +91 79434 36822 · Mon–Sat 9:30 AM – 7:30 PM</p>
+          </div>
+          <div class="light-card">
+            <h3 style="margin-bottom:6px;">📍 Kanpur Stockyard &amp; Office</h3>
+            <p style="font-size:0.92rem;color:#475569;">Latouche Road / Rawatpur Area, Kanpur, Uttar Pradesh — 208001</p>
+            <a href="https://maps.google.com/?q=Latouche+Road+Kanpur+208001" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-weight:600;color:#0284c7;">Open in Google Maps →</a>
+          </div>
+          <div class="light-card" style="background:#fffbeb;border-color:#fde68a;">
+            <div style="color:#f59e0b;letter-spacing:2px;font-size:1.1rem;margin-bottom:6px;">★★★★★</div>
+            <h3 style="font-size:1.05rem;margin-bottom:6px;">Rate Shyam Brothers on Google</h3>
+            <p style="font-size:0.84rem;color:#78350f;margin-bottom:12px;">Real customer reviews build verified gold stars in Google Search &amp; Maps.</p>
+            <a href="https://www.google.com/search?q=Shyam+Brothers+DI+Pipes+Kanpur" target="_blank" rel="noopener" class="btn btn-amber btn-sm">★ Leave a Google Review</a>
+          </div>
+        </div>
+
+        <div class="light-card" style="padding:32px;box-shadow:var(--shadow-lg);">
+          <h3 style="font-size:1.4rem;margin-bottom:6px;">Get Price Form <button type="button" class="help-pill" data-jargon="RFQ">? RFQ</button></h3>
+          <p style="font-size:0.86rem;color:#64748b;margin-bottom:18px;">Saved items in your Quote List <button type="button" class="help-pill" data-jargon="BOQ">? BOQ</button> attach automatically.</p>
+          <form data-rfq-form>
+            <div class="form-grid">
+              <div class="form-group"><label>Name *</label><input name="name" class="form-control" required placeholder="Your name" /></div>
+              <div class="form-group"><label>Company</label><input name="company" class="form-control" placeholder="Contractor / EPC name" /></div>
+              <div class="form-group"><label>Phone / WhatsApp *</label><input name="phone" class="form-control" required placeholder="+91 98XXX XXXXX" /></div>
+              <div class="form-group"><label>Delivery City *</label><input name="city" class="form-control" required placeholder="Kanpur / Lucknow" /></div>
+              <div class="form-group full"><label>Material</label>
+                <select name="product" class="form-control">
+                  <option>Complete BOQ Package (DI Pipes + Fittings)</option>
+                  <option>IS 8329 DI Spun Pipe Class K9</option>
+                  <option>IS 8329 DI Spun Pipe Class K7</option>
+                  <option>DI Double Flanged Pipes</option>
+                  <option>IS 9523 Fittings (MJ Collars / Bends / Tees)</option>
+                </select>
+              </div>
+              <div class="form-group full"><label>BOQ Sizes &amp; Quantities</label><textarea name="message" class="form-control" placeholder="Share DN diameters, class, meters/pcs..."></textarea></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+              <button type="submit" class="btn btn-primary" style="flex:1;">Send RFQ on WhatsApp →</button>
+              <button type="button" class="btn btn-outline" data-open-cart>View BOQ Basket</button>
+            </div>
+            <div class="rfq-status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-slot"></div>
+  <script type="module">
+    import { initLayout } from "../src/scripts/core/layout.js";
+    initLayout();
+  </script>
+</body>
+</html>

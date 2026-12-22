@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#081523" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shyam DI" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../public/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="../public/site.webmanifest" />
+  <title>Engineer Lab — IS 8329 Calculator, Truck Visualizer &amp; Flow | Shyam Brothers</title>
+  <link rel="icon" type="image/svg+xml" href="../public/brand/favicon.svg" />
+  <link rel="stylesheet" href="../src/styles/tokens.css" />
+  <link rel="stylesheet" href="../src/styles/base.css" />
+  <link rel="stylesheet" href="../src/styles/components.css" />
+  <link rel="stylesheet" href="../src/styles/cinematic.css" />
+  <link rel="stylesheet" href="../src/styles/mobile-pwa.css" />
+</head>
+<body data-root=".." data-page="engineer">
+  <div id="site-header-slot"></div>
+  <main>
+    <section class="page-hero bp-grid">
+      <div class="container">
+        <div class="breadcrumb"><a href="../index.html">Home</a> <span>/</span> <span>Engineer Lab</span></div>
+        <h1>DI Pipe Pocket Engineer Lab</h1>
+        <p>Live IS 8329 tonnage calculator, interactive SVG truckload cross-section packer, Hazen-Williams hydraulics &amp; DI vs HDPE lifecycle comparator.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="calc-tabs">
+          <button type="button" class="calc-tab active" data-calc-tab="weight">1. Weight &amp; Truckload Visualizer</button>
+          <button type="button" class="calc-tab" data-calc-tab="flow" id="flow">2. Hazen-Williams Flow &amp; Head Loss</button>
+        </div>
+
+        <div data-calc-panel="weight">
+          <div class="calc-layout">
+            <div class="light-card no-print">
+              <h2 style="font-size:1.3rem;margin-bottom:16px;">Pipeline Inputs</h2>
+              <div class="form-grid">
+                <div class="form-group full"><label>Diameter (DN)</label><select id="w-dn" class="form-control"></select></div>
+                <div class="form-group"><label>Class</label><select id="w-class" class="form-control"><option value="K9" selected>Class K9</option><option value="K7">Class K7</option></select></div>
+                <div class="form-group"><label>Length (meters)</label><input type="number" id="w-length" class="form-control" min="1" value="1200" /></div>
+                <div class="form-group"><label>Effective Length</label><select id="w-pipe-len" class="form-control"><option value="5.5" selected>5.5 m</option><option value="6.0">6.0 m</option></select></div>
+                <div class="form-group"><label>Truck Capacity</label><select id="w-truck" class="form-control"><option value="10">10 Ton</option><option value="16" selected>16 Ton</option><option value="21">21 Ton</option><option value="25">25 Ton Trailer</option></select></div>
+                <div class="form-group full"><label>Optional Target Rate (₹/mtr)</label><input type="number" id="w-rate" class="form-control" min="0" value="0" /></div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
+                <button type="button" id="w-add-cart" class="btn btn-primary">+ Add to Quote List</button>
+                <button type="button" onclick="window.print()" class="btn btn-outline">🖨 Print / PDF Estimate</button>
+              </div>
+            </div>
+
+            <div class="calc-result">
+              <span class="eyebrow dark">Live Output</span>
+              <h3>Submittal &amp; Loading Summary</h3>
+              <p id="res-summary" style="font-size:0.84rem;color:#cbd5e1;"></p>
+              <div class="kpi-mini-grid">
+                <div class="kpi-mini"><strong id="res-total-mt">0 MT</strong><span>Total Est. Weight</span></div>
+                <div class="kpi-mini amber"><strong id="res-pipe-count">0 pcs</strong><span>Pipe Count</span></div>
+                <div class="kpi-mini"><strong id="res-trucks">0</strong><span>Truckloads Needed</span></div>
+                <div class="kpi-mini"><strong id="res-single-wt">0 kg</strong><span>Weight / Pipe</span></div>
+              </div>
+              <div style="display:grid;gap:6px;font-size:0.85rem;border-top:1px solid rgba(255,255,255,0.12);padding-top:12px;">
+                <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Wall Thickness</span><strong class="mono" id="res-wall">—</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Bare Mass</span><strong class="mono" id="res-kgm">—</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Est. Material Value</span><strong class="mono" style="color:#f59e0b;" id="res-est-cost">Request Quote</strong></div>
+              </div>
+              <div class="truck-viz" id="truck-svg-wrap"></div>
+            </div>
+          </div>
+        </div>
+
+        <div data-calc-panel="flow" style="display:none;">
+          <div class="calc-layout">
+            <div class="light-card">
+              <h2 style="font-size:1.3rem;margin-bottom:16px;">Hydraulic Inputs</h2>
+              <div class="form-grid">
+                <div class="form-group full"><label>Diameter (DN)</label><select id="f-dn" class="form-control"></select></div>
+                <div class="form-group"><label>Flow Rate (L/s)</label><input type="number" id="f-flow" class="form-control" value="65" /></div>
+                <div class="form-group"><label>Line Length (m)</label><input type="number" id="f-len" class="form-control" value="1000" /></div>
+                <div class="form-group full"><label>C-Factor</label><select id="f-c" class="form-control"><option value="140">C = 140 (New Cement Lined DI)</option><option value="130">C = 130 (Conservative)</option><option value="120">C = 120 (Municipal Margin)</option></select></div>
+              </div>
+            </div>
+            <div class="calc-result">
+              <span class="eyebrow dark">Hydraulics</span>
+              <h3>Velocity &amp; Head Loss</h3>
+              <div class="kpi-mini-grid">
+                <div class="kpi-mini"><strong id="f-out-vel">—</strong><span>Velocity</span></div>
+                <div class="kpi-mini amber"><strong id="f-out-hf">—</strong><span>Total hf</span></div>
+                <div class="kpi-mini"><strong id="f-out-hfkm">—</strong><span>Loss / km</span></div>
+                <div class="kpi-mini"><strong id="f-out-mld">—</strong><span>Capacity (MLD)</span></div>
+              </div>
+              <div id="f-guidance" style="background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);padding:12px;border-radius:10px;font-size:0.86rem;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-soft" id="comparator">
+      <div class="container"><div id="comparator-root"></div></div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Master Reference</span><h2>IS 8329 Dimensions &amp; Weight Chart</h2></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>DN</th><th>OD (DE)</th><th>K7 Wall</th><th>K7 kg/m</th><th>K9 Wall</th><th>K9 kg/m</th><th>Std Length</th><th>K9 WP</th></tr></thead><tbody id="is8329-table-body"></tbody></table></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-slot"></div>
+  <script type="module">
+    import { initLayout } from "../src/scripts/core/layout.js";
+    import { initEngineerPage } from "../src/scripts/pages/engineer-page.js";
+    initLayout();
+    initEngineerPage();
+  </script>
+</body>
+</html>

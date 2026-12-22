@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#081523" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shyam DI" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../public/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="../public/site.webmanifest" />
+  <title>Products Catalog | IS 8329 DI Pipes &amp; IS 9523 Fittings — Shyam Brothers</title>
+  <link rel="icon" type="image/svg+xml" href="../public/brand/favicon.svg" />
+  <link rel="stylesheet" href="../src/styles/tokens.css" />
+  <link rel="stylesheet" href="../src/styles/base.css" />
+  <link rel="stylesheet" href="../src/styles/components.css" />
+  <link rel="stylesheet" href="../src/styles/cinematic.css" />
+  <link rel="stylesheet" href="../src/styles/mobile-pwa.css" />
+</head>
+<body data-root=".." data-page="products">
+  <div id="site-header-slot"></div>
+  <main>
+    <section class="page-hero bp-grid">
+      <div class="container">
+        <div class="breadcrumb"><a href="../index.html">Home</a> <span>/</span> <span>Products Catalog</span></div>
+        <h1>DI Pipes, Double Flanged Lines &amp; Fittings</h1>
+        <p>Filter dynamically by category or search by IS code, joint type, or fitting name. Tap Specs for full datasheets or <strong>+ Add to List</strong> <button type="button" class="help-pill" data-jargon="BOQ" style="color:#38bdf8;border-color:rgba(56,189,248,0.4);">? BOQ</button> to bundle your quote.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-pills">
+            <button type="button" class="filter-pill active" data-filter="All">All</button>
+            <button type="button" class="filter-pill" data-filter="DI Pipes">DI Pipes</button>
+            <button type="button" class="filter-pill" data-filter="Flanged Pipes">Flanged Pipes</button>
+            <button type="button" class="filter-pill" data-filter="DI Fittings">DI Fittings</button>
+            <button type="button" class="filter-pill" data-filter="CI & Utility">CI &amp; Utility</button>
+          </div>
+          <input id="catalog-search" type="search" class="form-control" style="min-width:260px;" placeholder="Search IS 8329, MJ collar, K9..." />
+        </div>
+        <div class="grid-3" id="catalog-grid"></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-slot"></div>
+  <script type="module">
+    import { initLayout } from "../src/scripts/core/layout.js";
+    import { initCatalogPage } from "../src/scripts/pages/catalog-page.js";
+    initLayout();
+    initCatalogPage();
+  </script>
+</body>
+</html>

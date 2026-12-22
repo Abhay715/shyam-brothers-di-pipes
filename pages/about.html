@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#081523" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shyam DI" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../public/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="../public/site.webmanifest" />
+  <title>Company &amp; Quality — Shyam Brothers Kanpur</title>
+  <link rel="icon" type="image/svg+xml" href="../public/brand/favicon.svg" />
+  <link rel="stylesheet" href="../src/styles/tokens.css" />
+  <link rel="stylesheet" href="../src/styles/base.css" />
+  <link rel="stylesheet" href="../src/styles/components.css" />
+  <link rel="stylesheet" href="../src/styles/cinematic.css" />
+  <link rel="stylesheet" href="../src/styles/mobile-pwa.css" />
+</head>
+<body data-root=".." data-page="about">
+  <div id="site-header-slot"></div>
+  <main>
+    <section class="page-hero bp-grid">
+      <div class="container">
+        <div class="breadcrumb"><a href="../index.html">Home</a> <span>/</span> <span>Company</span></div>
+        <h1>Engineered Reliability Since 2017</h1>
+        <p>Shyam Brothers (Kanpur, UP) supplies IS-compliant Ductile Iron pipes, double flanged risers, and matched IS 9523 fittings for India's core water infrastructure.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Corporate Profile</span>
+          <h2 style="font-size:2.1rem;margin-bottom:14px;">Built for Zero-Delay Project Fulfillment</h2>
+          <p style="margin-bottom:16px;color:#475569;">Led by <strong>Shubham Tiwari</strong> from Kanpur's central industrial trade hub, we serve Jal Nigam contractors, EPC infrastructure firms, municipal utilities, and industrial plants with dependable stock, accurate fittings pairing, and clean GST billing.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <tr><td><strong>Trade Name</strong></td><td>Shyam Brothers</td></tr>
+              <tr><td><strong>Proprietor</strong></td><td>Shubham Tiwari</td></tr>
+              <tr><td><strong>Established</strong></td><td class="mono">2017</td></tr>
+              <tr><td><strong>GSTIN</strong></td><td class="mono"><strong>09AFCPT1332F1ZN</strong></td></tr>
+              <tr><td><strong>Hub</strong></td><td>Latouche Road / Rawatpur, Kanpur, UP — 208001</td></tr>
+            </table>
+          </div>
+        </div>
+        <div>
+          <img src="../public/images/infra-project.jpg" alt="Ductile Iron pipeline trench installation India" style="border-radius:20px;box-shadow:var(--shadow-lg);width:100%;height:410px;object-fit:cover;" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-soft">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Quality &amp; Brands</span>
+          <h2>Leading Makes &amp; Dispatch Process</h2>
+        </div>
+        <div class="grid-4" id="brand-grid"></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-slot"></div>
+  <script type="module">
+    import { initLayout } from "../src/scripts/core/layout.js";
+    import { BRANDS } from "../src/data/catalog.js";
+    initLayout();
+    document.getElementById("brand-grid").innerHTML = BRANDS.map((b) => `
+      <div class="light-card" style="text-align:center;">
+        <strong style="display:block;font-family:var(--font-display);font-size:1.05rem;color:#081523;margin-bottom:4px;">${b.name}</strong>
+        <span class="mono" style="font-size:0.74rem;color:#64748b;">${b.note}</span>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>
