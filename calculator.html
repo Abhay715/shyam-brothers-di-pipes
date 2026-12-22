@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DI Pipe Weight, Truckload &amp; Flow Calculator (IS 8329) — Shyam Brothers</title>
+  <meta name="description" content="Free online Ductile Iron (DI) pipe calculator for Indian engineers & contractors. Calculate IS 8329 K7/K9 pipe weight, tonnage, 5.5m/6m counts, 10T/16T/25T truckloads, and Hazen-Williams velocity & head loss." />
+  <link rel="canonical" href="https://shyambrotherdipipes.in/calculator.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "DI Pipe Engineer Calculator (IS 8329)",
+    "url": "https://shyambrotherdipipes.in/calculator.html",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "All",
+    "description": "Online calculator for IS 8329 Ductile Iron pipe weight, truckload planning, and Hazen-Williams flow hydraulics.",
+    "provider": { "@type": "Organization", "name": "Shyam Brothers" }
+  }
+  </script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="topbar-badge"><span class="dot-live"></span> Free Engineering Tool · IS 8329</span>
+        <span class="mono">GST: 09AFCPT1332F1ZN</span>
+      </div>
+      <div class="topbar-right">
+        <a href="tel:+919839029798">📞 +91 98390 29798</a>
+        <a href="mailto:sales@shyambrotherdipipes.in">✉ sales@shyambrotherdipipes.in</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand"><img src="assets/images/logo.svg" alt="Shyam Brothers DI Pipes Kanpur" /></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="products.html" data-i18n="nav_products">Products</a>
+        <a href="calculator.html" class="active" data-i18n="nav_calc">Pipe Calculator</a>
+        <a href="about.html" data-i18n="nav_about">About Us</a>
+        <a href="contact.html" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-toggle"><button type="button" data-lang="en" class="active">EN</button><button type="button" data-lang="hi">हिंदी</button></div>
+        <button type="button" class="cart-btn" data-open-cart><span class="cart-label" data-i18n="nav_quote">Quote Basket</span><span class="cart-count">0</span></button>
+        <button type="button" class="menu-toggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products Catalog</a>
+      <a href="calculator.html">DI Pipe Calculator</a>
+      <a href="about.html">About Shyam Brothers</a>
+      <a href="contact.html">Contact &amp; RFQ</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero grid-pattern">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>DI Pipe Engineer Calculator</span></div>
+        <h1>DI Pipe Pocket Engineer Calculator</h1>
+        <p>Inspired by global water-infrastructure tools (McWane Pocket Engineer &amp; Saint-Gobain PAM Tools) — customized for Indian IS 8329 sizes, standard lengths &amp; highway truck capacities.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="calc-tabs">
+          <button type="button" class="calc-tab active" data-calc-tab="weight">1. Weight &amp; Truckload Estimator</button>
+          <button type="button" class="calc-tab" data-calc-tab="flow">2. Flow Velocity &amp; Head Loss (Hazen-Williams)</button>
+        </div>
+
+        <!-- Tab 1: Weight & Truckload -->
+        <div data-calc-panel="weight" style="display:block;">
+          <div class="calc-layout">
+            <div class="calc-panel no-print">
+              <h2 style="font-size:1.35rem;margin-bottom:6px;">Project Pipeline Inputs</h2>
+              <p style="font-size:0.88rem;color:#64748b;margin-bottom:22px;">Instant tonnage, pipe count, and truckload planning per IS 8329.</p>
+
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="w-dn">Nominal Diameter (DN)</label>
+                  <select id="w-dn" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                  <label for="w-class">IS 8329 Pressure Class</label>
+                  <select id="w-class" class="form-control">
+                    <option value="K9" selected>Class K9 (Heavy / Pumping Main)</option>
+                    <option value="K7">Class K7 (Standard / Gravity)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="w-length">Required Length (meters)</label>
+                  <input type="number" id="w-length" class="form-control" min="1" value="1200" step="10" />
+                </div>
+                <div class="form-group">
+                  <label for="w-pipe-len">Effective Pipe Length</label>
+                  <select id="w-pipe-len" class="form-control">
+                    <option value="5.5" selected>5.5 meters (Standard)</option>
+                    <option value="6.0">6.0 meters (Large DN / Option)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="w-truck">Truck Payload Capacity</label>
+                  <select id="w-truck" class="form-control">
+                    <option value="10">10 Ton Truck</option>
+                    <option value="16" selected>16 Ton Truck (Common)</option>
+                    <option value="21">21 Ton Multi-Axle</option>
+                    <option value="25">25 Ton Trailer</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="w-rate">Optional: Your Target Rate (₹ / meter, ex-GST)</label>
+                  <input type="number" id="w-rate" class="form-control" min="0" value="0" placeholder="Leave 0 to request live quote" />
+                </div>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;">
+                <button type="button" id="w-add-cart" class="btn btn-primary">+ Add Estimate to Quote Basket</button>
+                <button type="button" onclick="window.print()" class="btn btn-outline">🖨 Print / Save PDF Estimate</button>
+              </div>
+            </div>
+
+            <div class="calc-result-panel">
+              <span class="eyebrow dark" style="margin-bottom:10px;">Live Submittal Output</span>
+              <h3>Estimated Material Summary</h3>
+              <p id="res-summary" style="font-size:0.86rem;color:#cbd5e1;"></p>
+
+              <div class="kpi-grid">
+                <div class="kpi-box">
+                  <strong id="res-total-mt">0.00 MT</strong>
+                  <span>Approx. Total Weight (incl. lining/socket)</span>
+                </div>
+                <div class="kpi-box amber">
+                  <strong id="res-pipe-count">0 pcs</strong>
+                  <span>Standard Pipes Required</span>
+                </div>
+                <div class="kpi-box">
+                  <strong id="res-trucks">0 × 16T</strong>
+                  <span>Estimated Indian Truckloads</span>
+                </div>
+                <div class="kpi-box">
+                  <strong id="res-single-wt">0 kg</strong>
+                  <span>Approx. Weight per Pipe</span>
+                </div>
+              </div>
+
+              <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:16px;display:grid;gap:8px;font-size:0.88rem;">
+                <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Nominal Wall Thickness</span><strong class="mono" id="res-wall">—</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Bare Pipe Mass (approx.)</span><strong class="mono" id="res-kgm">—</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Estimated Material Value</span><strong class="mono" style="color:#f59e0b;" id="res-est-cost">Request Quote</strong></div>
+              </div>
+
+              <p style="font-size:0.74rem;color:#94a3b8;margin-top:18px;">
+                * Theoretical estimate for planning only. Final billing weight &amp; loading depend on actual manufacturer batch tolerance, cement mortar lining thickness, and transport volumetric limits.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Hazen-Williams Hydraulic Calculator -->
+        <div data-calc-panel="flow" style="display:none;">
+          <div class="calc-layout">
+            <div class="calc-panel">
+              <h2 style="font-size:1.35rem;margin-bottom:6px;">Hazen-Williams Flow &amp; Friction Loss</h2>
+              <p style="font-size:0.88rem;color:#64748b;margin-bottom:22px;">Verify velocity and head loss for cement-mortar lined DI pipelines (typical C = 140).</p>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="f-dn">Pipe Diameter (DN)</label>
+                  <select id="f-dn" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                  <label for="f-flow">Design Flow Rate (Liters / sec)</label>
+                  <input type="number" id="f-flow" class="form-control" min="1" value="65" />
+                </div>
+                <div class="form-group">
+                  <label for="f-len">Line Length (meters)</label>
+                  <input type="number" id="f-len" class="form-control" min="1" value="1000" />
+                </div>
+                <div class="form-group full">
+                  <label for="f-c">Hazen-Williams Coefficient (C-factor)</label>
+                  <select id="f-c" class="form-control">
+                    <option value="140" selected>C = 140 (New Cement-Mortar Lined DI Pipe)</option>
+                    <option value="130">C = 130 (Aged Lined DI Pipe — Conservative)</option>
+                    <option value="120">C = 120 (Design Margin / Municipal Spec)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-result-panel">
+              <span class="eyebrow dark" style="margin-bottom:10px;">Hydraulic Analysis</span>
+              <h3>Velocity &amp; Friction Head Loss</h3>
+              <div class="kpi-grid">
+                <div class="kpi-box">
+                  <strong id="f-out-vel">0.00 m/s</strong>
+                  <span>Flow Velocity</span>
+                </div>
+                <div class="kpi-box amber">
+                  <strong id="f-out-hf">0.00 m</strong>
+                  <span>Total Head Loss (hf)</span>
+                </div>
+                <div class="kpi-box">
+                  <strong id="f-out-hfkm">0.00 m/km</strong>
+                  <span>Loss per km</span>
+                </div>
+                <div class="kpi-box">
+                  <strong id="f-out-mld">0.00 MLD</strong>
+                  <span>Daily Capacity (MLD)</span>
+                </div>
+              </div>
+              <div id="f-guidance" style="background:rgba(14,165,233,0.14);border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:14px;font-size:0.88rem;color:#e0f2fe;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full IS 8329 Reference Chart -->
+    <section class="section section-light" id="is8329-chart">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Reference Data</span>
+          <h2>IS 8329 DI Pipe Dimensions &amp; Weight Chart (DN 80 – DN 1000)</h2>
+          <p>Quick engineering reference for nominal external diameters, wall thicknesses, theoretical bare barrel masses, standard lengths, and typical Class K9 working pressures.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nominal Dia (DN)</th>
+                <th>External Dia (DE)</th>
+                <th>K7 Wall</th>
+                <th>K7 Weight*</th>
+                <th>K9 Wall</th>
+                <th>K9 Weight*</th>
+                <th>Std Length</th>
+                <th>Typical K9 WP</th>
+              </tr>
+            </thead>
+            <tbody id="is8329-table-body"></tbody>
+          </table>
+        </div>
+        <p style="font-size:0.8rem;color:#64748b;margin-top:12px;">* Bare iron barrel weights shown for rapid estimation. Socket weight, internal cement mortar lining, and external zinc-bitumen coatings add approx. 5–8% depending on diameter and manufacturer.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/images/logo-light.svg" alt="Shyam Brothers Kanpur" />
+          <p style="font-size:0.9rem;color:#94a3b8;max-width:300px;margin-bottom:14px;">Kanpur's trusted wholesaler for Ductile Iron (DI) Pipes, Fittings &amp; Infrastructure Supply since 2017.</p>
+          <p class="mono" style="font-size:0.78rem;color:#38bdf8;">GSTIN: 09AFCPT1332F1ZN</p>
+        </div>
+        <div><h4>Products</h4><ul><li><a href="products.html">DI Spun Pipe K9</a></li><li><a href="products.html">DI Spun Pipe K7</a></li><li><a href="products.html">Double Flanged Pipe</a></li><li><a href="products.html">IS 9523 Fittings</a></li></ul></div>
+        <div><h4>Tools</h4><ul><li><a href="calculator.html">Weight &amp; Truckload Calc</a></li><li><a href="calculator.html">Hazen-Williams Flow</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li>Latouche Road / Rawatpur, Kanpur, UP — 208001</li><li><a href="tel:+919839029798">📞 +91 98390 29798</a></li><li><a href="mailto:sales@shyambrotherdipipes.in">✉ sales@shyambrotherdipipes.in</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Shyam Brothers (shyambrotherdipipes.in)</span>
+        <span>IS 8329 &amp; IS 9523 Planning Tool</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/calculator.js"></script>
+</body>
+</html>

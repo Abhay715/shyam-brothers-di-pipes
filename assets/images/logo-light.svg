@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" width="260" height="56" fill="none">
+  <rect x="2" y="4" width="48" height="48" rx="12" fill="#132B44" stroke="#1E4166" stroke-width="1"/>
+  <circle cx="26" cy="28" r="16" stroke="#38BDF8" stroke-width="4.2"/>
+  <circle cx="26" cy="28" r="10.2" stroke="#F8FAFC" stroke-width="2.4"/>
+  <circle cx="26" cy="28" r="4.8" fill="#F59E0B"/>
+  <text x="62" y="27" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="18.5" font-weight="800" fill="#FFFFFF" letter-spacing="0.02em">SHYAM BROTHERS</text>
+  <text x="62" y="44" font-family="JetBrains Mono, Inter, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#38BDF8" letter-spacing="0.14em">DI PIPES &amp; FITTINGS · KANPUR</text>
+</svg>
